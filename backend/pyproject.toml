@@ -1,0 +1,29 @@
+[project]
+name = "farmaceutico-backend"
+version = "2.0.0"
+description = "Fale com o Farmacêutico — atendimento farmacêutico digital com IA de apoio e humano no circuito."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn[standard]>=0.38",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.11",
+    "sqlalchemy>=2.0.44",
+    "alembic>=1.17",
+    "psycopg[binary]>=3.2",
+    "argon2-cffi>=25.1",
+    "pyjwt>=2.10",
+    "anthropic>=2.3.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4", "httpx>=0.28", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

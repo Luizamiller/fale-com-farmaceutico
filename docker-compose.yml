@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: fcf, POSTGRES_PASSWORD: fcf, POSTGRES_DB: fcf }
+    volumes: [dados:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U fcf"], interval: 5s, retries: 10 }
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      AMBIENTE: producao
+      DATABASE_URL: postgresql+psycopg://fcf:fcf@db:5432/fcf
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET com 32+ caracteres}
+      COOKIE_SEGURO: "false"   # true atrás de HTTPS
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CORS_ORIGINS: '["http://localhost:8000"]'
+    depends_on: { db: { condition: service_healthy } }
+volumes:
+  dados:
