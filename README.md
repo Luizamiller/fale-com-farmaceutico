@@ -174,3 +174,4 @@ Produção: `JWT_SECRET=... docker compose up --build` (http://localhost:8000). 
 ---
 
 **Autora:** Luiza Miller, farmacêutica e mestra em ciências, estudante de Análise e Desenvolvimento de Sistemas · [LinkedIn](https://linkedin.com/in/luiza-miller)
+
